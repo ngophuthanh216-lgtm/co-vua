@@ -549,14 +549,14 @@ const move = game.move({ from: cachedSelectedSquare, to: square });
         function showPromotionUI() {
             const overlay = document.getElementById('promotionOverlay');
             overlay.replaceChildren();
-            setControlState(true); 
-            
+setControlState(false);            
             const pieces = game.turn() === 'w' ? ['Q', 'R', 'B', 'N'] : ['q', 'r', 'b', 'n'];
             pieces.forEach(p => {
                 const btn = document.createElement('div');
                 btn.className = 'promo-choice';
                 btn.textContent = UNICODE_PIECES[p];
                 btn.addEventListener("click", () => {
+                    setControlState(false);
                     overlay.style.display = 'none';
             const move = game.move({
     from: pendingPromotionMove.from,
